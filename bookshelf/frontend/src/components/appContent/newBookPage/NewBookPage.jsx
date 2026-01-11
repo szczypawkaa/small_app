@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BACKEND_URL } from "../../../config";
 import "./NewBookPage.css";
 
 export default function NewBookPage() {
@@ -10,7 +11,7 @@ export default function NewBookPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault(); // zapobiega przeładowaniu strony
-    fetch("http://localhost:5000/add", {
+    fetch(`${BACKEND_URL}/add`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(book),
@@ -21,11 +22,6 @@ export default function NewBookPage() {
         setBook({ title: "", author: "", year: "" }); // reset formularza
       });
   };
-
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   console.log(book);
-  // };
 
   return (
     <form className="new-book-form" onSubmit={handleSubmit}>

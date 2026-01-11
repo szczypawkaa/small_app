@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useEffect } from "react";
+import { BACKEND_URL } from "../../../config";
 import "./MyBooksPage.css";
 
 export default function MyBooksPage() {
@@ -12,7 +13,7 @@ export default function MyBooksPage() {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/books")
+    fetch(`${BACKEND_URL}/books`)
       .then((res) => res.json())
       .then((data) => setBooks(data))
       .catch((err) => console.error(err));
