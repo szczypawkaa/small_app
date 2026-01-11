@@ -8,8 +8,8 @@ export default function AppContent() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/myBooks" element={<MyBooksPage />} />
-      <Route path="/newBook" element={<NewBookPage />} />
+      <Route path="/books" element={<MyBooksPage />} />
+      <Route path="/add" element={<NewBookPage />} />
     </Routes>
   );
 }

@@ -1,3 +1,21 @@
+import { useState } from "react";
+import "./MyBooksPage.css";
+
 export default function MyBooksPage() {
-  return "Moje książki";
+  const [books, setBooks] = useState([
+    { title: "Harry Potter", author: "JK", year: 123, id: 1 },
+    { title: "Hungar Games", author: "BD", year: 234, id: 2 },
+    { title: "Percy Jackson", author: "Rick Riordan", year: 1999, id: 3 },
+  ]);
+
+  return (
+    <div className="myBooks">
+      {books.map((book) => (
+        <div className="book-preview" key={book.id}>
+          <h2>{book.title}</h2>
+          <p>Written by {book.author}</p>
+        </div>
+      ))}
+    </div>
+  );
 }

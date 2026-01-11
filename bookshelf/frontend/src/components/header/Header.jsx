@@ -3,23 +3,23 @@ import "./Header.css";
 
 export default function Header() {
   return (
-    <nav className="header">
+    <div className="header-container">
       <h1> My Bookshelf</h1>
       <Navigation />
-    </nav>
+    </div>
   );
 }
 
 function Navigation() {
   return (
     <div className="header-navigation-div">
-      <NavLink to="/" className={"header-navigation-button"}>
+      <NavLink to="/" className={"btn"}>
         Home
       </NavLink>
-      <NavLink to="/myBooks" className={"header-navigation-button"}>
+      <NavLink to="/books" className={"btn"}>
         My Books
       </NavLink>
-      <NavLink to="/newBook" className={"header-navigation-button"}>
+      <NavLink to="/add" className={"btn"}>
         New Book
       </NavLink>
     </div>
