@@ -10,7 +10,7 @@ export default function NewBookPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault(); // zapobiega przeładowaniu strony
-    fetch("http://localhost:5000/books", {
+    fetch("http://localhost:5000/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(book),
