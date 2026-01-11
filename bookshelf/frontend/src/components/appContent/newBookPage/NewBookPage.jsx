@@ -8,8 +8,27 @@ export default function NewBookPage() {
     year: "",
   });
 
+  const handleSubmit = (e) => {
+    e.preventDefault(); // zapobiega przeładowaniu strony
+    fetch("http://localhost:5000/books", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(book),
+    })
+      .then((res) => res.json())
+      .then((newBook) => {
+        console.log("Added:", newBook);
+        setBook({ title: "", author: "", year: "" }); // reset formularza
+      });
+  };
+
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log(book);
+  // };
+
   return (
-    <form className="new-book-form">
+    <form className="new-book-form" onSubmit={handleSubmit}>
       <div className="form-row">
         <label htmlFor="Title">Title</label>
         <input
